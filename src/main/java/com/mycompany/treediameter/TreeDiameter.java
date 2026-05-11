@@ -10,28 +10,28 @@ public class TreeDiameter {
     // Método BFS
     public static int[] bfs(int startNode, int n) {
 
-        // Cola para BFS
-        Queue<Integer> queue = new LinkedList<>();
+        // Cola rápida para BFS
+        ArrayDeque<Integer> queue = new ArrayDeque<>();
 
-        // Guarda nodos visitados
+        // Nodos visitados
         boolean[] visited = new boolean[n + 1];
 
-        // Guarda distancias
+        // Distancias
         int[] distance = new int[n + 1];
 
         // Agregamos nodo inicial
         queue.add(startNode);
 
-        // Marcamos como visitado
+        // Marcamos visitado
         visited[startNode] = true;
 
-        // Nodo más lejano encontrado
+        // Nodo más lejano
         int farthestNode = startNode;
 
-        // Mientras la cola tenga elementos
+        // Mientras haya elementos
         while (!queue.isEmpty()) {
 
-            // Sacamos el primer nodo
+            // Sacamos nodo actual
             int currentNode = queue.poll();
 
             // Recorremos vecinos
@@ -40,13 +40,13 @@ public class TreeDiameter {
                 // Si no fue visitado
                 if (!visited[nextNode]) {
 
-                    // Lo marcamos
+                    // Marcamos visitado
                     visited[nextNode] = true;
 
                     // Calculamos distancia
                     distance[nextNode] = distance[currentNode] + 1;
 
-                    // Lo agregamos a la cola
+                    // Agregamos a la cola
                     queue.add(nextNode);
 
                     // Actualizamos nodo más lejano
@@ -64,35 +64,32 @@ public class TreeDiameter {
 
     public static void main(String[] args) throws Exception {
 
-        // BufferedReader para lectura rápida
+        // Lectura rápida
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-        // Leemos cantidad de nodos
+        // Cantidad de nodos
         int n = Integer.parseInt(br.readLine());
 
-        // Creamos el árbol
+        // Crear árbol
         graph = new ArrayList[n + 1];
 
-        // Inicializamos listas
+        // Inicializar listas
         for (int i = 1; i <= n; i++) {
 
             graph[i] = new ArrayList<>();
         }
 
-        // Leemos conexiones
+        // Leer conexiones
         for (int i = 0; i < n - 1; i++) {
 
-            // Separar números de la línea
             StringTokenizer st = new StringTokenizer(br.readLine());
 
-            // Primer nodo
             int a = Integer.parseInt(st.nextToken());
 
-            // Segundo nodo
             int b = Integer.parseInt(st.nextToken());
 
-            // Conectamos nodos
             graph[a].add(b);
+
             graph[b].add(a);
         }
 
@@ -102,7 +99,7 @@ public class TreeDiameter {
         // Segundo BFS
         int[] secondBFS = bfs(firstBFS[0], n);
 
-        // Imprimimos diámetro
+        // Imprimir diámetro
         System.out.println(secondBFS[1]);
     }
 }

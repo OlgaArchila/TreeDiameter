@@ -42,13 +42,19 @@ public class TreeDiameter {
             // Sacamos el primer nodo de la cola
             int currentNode = queue.poll();
             
-            
+            // ===== MOSTRAR NODO ACTUAL =====
+            System.out.println("Nodo actual: " + currentNode);
             
             
             
             // Recorremos todos los vecinos del nodo actual
             for (int nextNode : graph[currentNode]) {
 
+                
+                // ===== MOSTRAR VECINO =====
+                System.out.println("   Revisando vecino: " + nextNode);
+                
+                
                 // Si el vecino todavía no ha sido visitado
                 if (!visited[nextNode]) {
 
@@ -61,12 +67,22 @@ public class TreeDiameter {
 
                     // Agregamos el vecino a la cola
                     queue.add(nextNode);
+                    
+                       // ===== MOSTRAR DISTANCIA =====
+                    System.out.println("   Distancia hasta "
+                            + nextNode + ": "
+                            + distance[nextNode]);
 
                     // Si encontramos una distancia mayor,
                     // actualizamos el nodo más lejano
                     if (distance[nextNode] > distance[farthestNode]) {
 
                         farthestNode = nextNode;
+                        
+                         // ===== MOSTRAR NUEVO NODO LEJANO =====
+                        System.out.println("   Nuevo nodo más lejano: "
+                                + farthestNode);
+                        
                     }
                 }
             }
@@ -86,7 +102,10 @@ public class TreeDiameter {
         // Leemos la cantidad de nodos
     //    int n = sc.nextInt();
     
-    
+      // Pedimos cantidad de nodos
+        System.out.println("Ingrese cantidad de nodos:");
+
+        
          //System.out.println("Ingrese cantidad de nodos:");//se agrega para provar y ver si si imprime
          int n = sc.nextInt();//que se escanee los datos que quiero ingresar 
          
@@ -102,6 +121,10 @@ public class TreeDiameter {
 
             graph[i] = new ArrayList<>();
         }
+        
+         // Pedimos conexiones
+        System.out.println("Ingrese las conexiones:");
+        
 
         // Leemos las conexiones del árbol
         for (int i = 0; i < n - 1; i++) {
@@ -118,18 +141,36 @@ public class TreeDiameter {
 
             // Y también b con a
             graph[b].add(a);
+            
+             // ===== MOSTRAR CONEXIÓN =====
+            System.out.println("Conexión agregada: "
+                    + a + " <-> " + b);
         }
 
-        // Primer BFS:
-        // buscamos un extremo del diámetro
+        // ===== MOSTRAR ÁRBOL =====
+        System.out.println("\nLista de adyacencia:");
+
+        for (int i = 1; i <= n; i++) {
+
+            System.out.println(i + " -> " + graph[i]);
+        }
+
+        // Primer BFS
+        System.out.println("\n===== PRIMER BFS =====");
+
         int[] firstBFS = bfs(1, n);
 
-        // Segundo BFS:
-        // empezamos desde el nodo más lejano encontrado
+        // Mostrar resultado del primer BFS
+        System.out.println("\nNodo más lejano encontrado: "
+                + firstBFS[0]);
+
+        // Segundo BFS
+        System.out.println("\n===== SEGUNDO BFS =====");
+
         int[] secondBFS = bfs(firstBFS[0], n);
 
-        // La distancia máxima encontrada
-        // corresponde al diámetro del árbol
-        System.out.println(secondBFS[1]);
+        // Resultado final
+        System.out.println("\nEl diámetro del árbol es: "
+                + secondBFS[1]);
     }
 }

@@ -41,7 +41,11 @@ public class TreeDiameter {
 
             // Sacamos el primer nodo de la cola
             int currentNode = queue.poll();
-
+            
+            
+            
+            
+            
             // Recorremos todos los vecinos del nodo actual
             for (int nextNode : graph[currentNode]) {
 
@@ -80,10 +84,18 @@ public class TreeDiameter {
         Scanner sc = new Scanner(System.in);
 
         // Leemos la cantidad de nodos
-        int n = sc.nextInt();
-
+    //    int n = sc.nextInt();
+    
+    
+         //System.out.println("Ingrese cantidad de nodos:");//se agrega para provar y ver si si imprime
+         int n = sc.nextInt();//que se escanee los datos que quiero ingresar 
+         
+         
         // Creamos el arreglo de listas
         graph = new ArrayList[n + 1];
+        
+        
+        //System.out.println("Ingrese las conexiones:");//se agrego esta linea para provarlo
 
         // Inicializamos cada lista vacía
         for (int i = 1; i <= n; i++) {
